@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Home Sweden</title>
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  background: #18232f;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+h2 { color: #b9c9d9; font-size: 15px; }
+.clock { font-size: 54px; margin: 20px 0 5px; }
+.date { color: #b9c9d9; margin-bottom: 30px; }
+button {
+  width: 48%;
+  height: 100px;
+  margin: 1%;
+  border: 0;
+  border-radius: 12px;
+  background: #304356;
+  color: white;
+  font-size: 19px;
+}
+</style>
+</head>
+<body>
+<h2>SMART HOME · SWEDEN</h2>
+<div class="clock" id="clock">--:--</div>
+<div class="date" id="date">Welcome home</div>
+
+<button onclick="alert('Living room')">Living room</button>
+<button onclick="alert('Kitchen')">Kitchen</button>
+<button onclick="alert('Bedroom')">Bedroom</button>
+<button onclick="alert('Temperature')">Temperature</button>
+
+<script>
+function update() {
+ var d = new Date();
+ var h = d.getHours();
+ var m = d.getMinutes();
+ document.getElementById('clock').innerHTML =
+ (h<10?'0':'')+h+':'+(m<10?'0':'')+m;
+ document.getElementById('date').innerHTML = d.toDateString();
+}
+update();
+setInterval(update,30000);
+</script>
+</body>
+</html>
